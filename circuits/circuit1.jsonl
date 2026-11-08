@@ -13,8 +13,8 @@
 {"command": "O", "segments": 4, "img": "start", "step": 10.0, "offset": 3.0, "x": 0.0, "collidable": false}
 {"command": "O", "segments": 4, "img": "column", "step": 10.0, "offset": 3.0, "x": 1.11, "collidable": false}
 {"command": "O", "segments": 4, "img": "column", "step": 10.0, "offset": 3.0, "x": -1.11, "collidable": false}
-{"command": "O", "segments": 20, "img": "quitamiedos.doble", "step": 0.1, "offset": 0.0, "x": 1.1}
-{"command": "O", "segments": 20, "img": "quitamiedos.doble", "step": 0.1, "offset": 0.0, "x": -1.1}
+{"command": "O", "segments": 20, "img": "quitamiedos.doble", "step": 0.1, "offset": 0.0, "x": 1.1, "lod": [6, 13, 25]}
+{"command": "O", "segments": 20, "img": "quitamiedos.doble", "step": 0.1, "offset": 0.0, "x": -1.1, "lod": [6, 13, 25]}
 {"command": "O", "segments": 17, "img": "pitbox.1", "step": 10.0, "offset": 7.0, "x": -2.0, "collidable": false}
 {"command": "O", "segments": 17, "img": "pitbox.2", "step": 10.0, "offset": 10.5, "x": -2.0, "collidable": false}
 {"command": "O", "segments": 17, "img": "pitbox.3", "step": 10.0, "offset": 14.0, "x": -2.0, "collidable": false}

@@ -44,7 +44,7 @@ class Checkpoint(Event):
 
     def execute(self,context:"GameContext"):
         if self.enabled:
-            context.root.sounds["checkpoint"].play()
+            context.root.audio.playSound("checkpoint")
             context.score+=1000+int(context.timer)*100
             context.timer+=self.time
             context.stage+=1

@@ -175,18 +175,17 @@ class GameContext:
     
     def changeStatus(self,estado):
         if estado == STUCK:
-            self.root.sounds["crash"].play()
             self.player.reset()
             self.stuck_time=0.0
         elif estado == STARTING:
             self.countdown=3.00
-            self.root.sounds["321go"].play()
+            self.root.audio.playSound("321go")
         elif estado == GAMEOVER_FINAL:
-            self.root.sounds["gameover"].play()
-            pygame.mixer.music.fadeout(1500)
+            self.root.audio.playSound("gameover")
+            self.root.audio.stopMusic()
         elif estado == FINISH:
             self.player.reset()
-            pygame.mixer.music.fadeout(1500)
+            self.root.audio.stopMusic()
 
         self.estado=estado
 

@@ -102,7 +102,7 @@ class SonidoMotor:
     else:
         ADELANTO = 0.15
     CINTA = 1.0
-    MEZCLA_MS = 25
+    MEZCLA_MS = 12
 
     def __init__(self, fichero, volumen=0.8):
         clave = (fichero, self.PITCH_MIN, self.PITCH_MAX, self.PASO)
@@ -126,6 +126,9 @@ class SonidoMotor:
         self.pos = 0
         self.escrito = 0
         self.t_inicio = 0.0
+
+        self.last_pitch_change=0
+
 
     def start(self):
         # Se puede llamar cada frame: si no quedaban canales libres, lo vuelve a intentar
@@ -166,7 +169,11 @@ class SonidoMotor:
 
     def set_pitch(self, pitch):
         # hay que llamarlo cada frame: además de fijar el tono, rellena la cinta
-        self.pitch = max(self.PITCH_MIN, min(self.PITCH_MAX, pitch))
+        current_time=time.perf_counter()
+
+        if  current_time-self.last_pitch_change>=0.025:
+            self.pitch = max(self.PITCH_MIN, min(self.PITCH_MAX, pitch))
+            self.last_pitch_change=current_time
         self._rellenar()
 
     def set_volume(self, volumen):

@@ -6,7 +6,6 @@ from VisualObjProfile import VisualObjProfile
 from TempObject import Humo
 from Material import Material
 from Car import Car
-from SonidoMotor import SonidoMotor
 from Road import Segment
 from Estados import *
 from Rutas import BASE
@@ -143,8 +142,6 @@ class Player(Car):
         #feeling
         self.TRAZADA=0.1
 
-        #sonido
-        self.engine = SonidoMotor(str(BASE/"sound/loop_5.wav"))
 
         #frame
         self.frame=FR_LLANO
@@ -181,9 +178,9 @@ class Player(Car):
             volante = self.get_volante(k_vol_l, k_vol_r, dt)
 
             if freno < -2.0 and self.speed > 2.0:
-                self.context.root.playSound("freno")
+                self.context.root.audio.playSound("freno")
             else:
-                self.context.root.stopSound("freno")
+                self.context.root.audio.stopSound("freno")
 
             # --- frame del coche ---
             # pendiente: bloque de frames (recto, CD1, CD2, CI1, CI2 dentro de cada bloque)
@@ -282,7 +279,7 @@ class Player(Car):
 
             rpm_factor = max(0.0, min(1.0, rpm_factor))
             self.rpm=rpm_factor
-            self.engine.set_pitch(1.5 + 2.0 * rpm_factor)
+            self.context.root.audio.engine.set_pitch(rpm_factor)
 
 
             #posicion anterior
@@ -301,7 +298,7 @@ class Player(Car):
                 if abs(self.x_rel) <= center_speed * dt:
                     self.x_rel = 0.0
             else:
-                self.engine.start()
+                self.context.root.audio.engine.start()
                 self.context.changeStatus(NORMAL)
 
 
@@ -350,7 +347,8 @@ class Player(Car):
 
 
     def cambio_marcha(self):
-        self.context.root.sounds["marcha"].play()
+        self.context.root.audio.playSound("marcha")
+
         if self.marcha==0:
             self.marcha=1
         else:
@@ -408,8 +406,8 @@ class Player(Car):
         self.p_freno=0.0
         self.p_acelerador=0.0
         self.volante = 0.0
-        self.context.root.stopSound("derrape")
-        self.engine.stop()
+        self.context.root.audio.stopSound("derrape")
+        self.context.root.audio.engine.stop()
     
 
     def check_segment_events(self):
@@ -451,9 +449,9 @@ class Player(Car):
         #material
         material = self.getMaterial()
         if material.name == "hierba" and self.speed>2.0:
-            self.context.root.playSound("hierba")
+            self.context.root.audio.playSound("hierba")
         else:
-            self.context.root.stopSound("hierba")
+            self.context.root.audio.stopSound("hierba")
 
         #acelerador/freno
         freno=i_freno
@@ -553,10 +551,10 @@ class Player(Car):
         #humo
         factor_humo=max(factor_humo_giro,factor_humo_freno,factor_humo_salida)
         if factor_humo > 0.5:
-            self.context.root.playSound("derrape",once=False)
+            self.context.root.audio.playSound("derrape",once=False)
             self.addHumo(dt)
         else:
-            self.context.root.stopSound("derrape")
+            self.context.root.audio.stopSound("derrape")
         
         fuerza_z=0.0
         #potencia efectiva (transmision a ruedas)

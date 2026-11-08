@@ -8,6 +8,7 @@ from GameContext import GameContext
 from Message import Message
 from Resources import Resources
 from Rutas import BASE
+from Audio import Audio
 
 class Juego:
     DEBUG=False
@@ -33,32 +34,10 @@ class Juego:
         )
         pygame.init()
 
-        # Canales simultáneos para SFX
-        pygame.mixer.set_num_channels(16)
-
-        base=BASE
-
-        self.sounds = {
-            "derrape": pygame.mixer.Sound(str(base/"sound/derrape.wav")),
-            "321go": pygame.mixer.Sound(str(base/"sound/321go.wav")),
-            "checkpoint": pygame.mixer.Sound(str(base/"sound/checkpoint.wav")),
-            "freno": pygame.mixer.Sound(str(base/"sound/freno.wav")),
-            "crash": pygame.mixer.Sound(str(base/"sound/crash.wav")),
-            "gameover": pygame.mixer.Sound(str(base/"sound/gameover.wav")),
-            "hierba": pygame.mixer.Sound(str(base/"sound/hierba.wav")),
-            "marcha": pygame.mixer.Sound(str(base/"sound/marcha.wav")),
-            "choque": pygame.mixer.Sound(str(base/"sound/choque.wav"))
-        }
-        self.sounds["derrape"].set_volume(0.5)
-        self.sounds["freno"].set_volume(0.2)
-        self.sounds["hierba"].set_volume(0.3)
-        self.sounds["choque"].set_volume(0.5)
-        self.sounds["gameover"].set_volume(0.2)
-
-        self.musica=str(base/"sound/music.ogg")
+        self.audio=Audio()
 
         pygame.display.set_caption(title)
-        pygame.display.set_icon(pygame.image.load(str(base/"img"/"icono.png")))
+        pygame.display.set_icon(pygame.image.load(str(BASE/"img"/"icono.png")))
 
         self.width=width
         self.height=height
@@ -93,7 +72,7 @@ class Juego:
         self.cache_alas={}        
 
          #portada: ajustada al alto de pantalla, centrada con laterales negros
-        self.portada = pygame.image.load(str(base/"img"/"portada.jpg")).convert()
+        self.portada = pygame.image.load(str(BASE/"img"/"portada.jpg")).convert()
         self.portada_activa = True
         self.msg_blink=False
         self.acum_blink=0
@@ -108,8 +87,7 @@ class Juego:
                         # en el navegador no hay ventana que cerrar: Esc reinicia la carrera
                         if self.context!=None:
                             self.context.player.reset()
-                            pygame.mixer.stop()
-                            pygame.mixer.music.stop()
+                            self.audio.stopAudio()
                             self.context.changeStatus(NONE)
                     else:
                         self.running = False
@@ -138,10 +116,10 @@ class Juego:
                 if self.context.keys[pygame.K_RETURN]:
                     self.portada_activa = False
                     self.portada=None
-                    self.context.player.engine.start()
+                    self.audio.engine.start()
                     self.context.changeStatus(STARTING)
             else:
-                self.context.player.engine.start()
+                self.audio.engine.start()
                 self.context.changeStatus(STARTING)
             return
         if self.context.estado==STARTING:
@@ -149,9 +127,7 @@ class Juego:
             self.context.countdown=max(self.context.countdown,0.0)
             if self.context.countdown<=1e-6:
                 self.messages.append(Message(self.screen.get_width() // 2,int(self.screen.get_height() *0.425),self.resources.go,1.0))
-                pygame.mixer.music.load(self.musica)
-                pygame.mixer.music.set_volume(0.8)
-                pygame.mixer.music.play(loops=-1)
+                self.audio.playMusic()
                 self.context.changeStatus(NORMAL)
         elif self.context.estado!=GAMEOVER and self.context.estado!=GAMEOVER_FINAL and self.context.estado!=FINISH:
             self.context.timer-=dt
@@ -485,18 +461,6 @@ class Juego:
         self.screen.blit(self.resources.kmh,rect)
         #RPM
         self.draw_rpm(int(self.screen.get_width()*0.03), int(self.screen.get_height()*0.93))
-
-    def playSound(self, sound, once=True):
-        sonido=self.sounds[sound]
-        if sonido.get_num_channels() == 0:
-            if once:
-                sonido.play()
-            else:
-                sonido.play(loops=-1)
-
-    def stopSound(self, sound):
-        sonido = self.sounds[sound]
-        sonido.fadeout(80)
 
     def dibujar_barra(self,pantalla, progreso,x=100,y=100,ancho=28,alto=500):
 
