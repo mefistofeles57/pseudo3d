@@ -132,10 +132,10 @@ class Juego:
         elif self.context.estado!=GAMEOVER and self.context.estado!=GAMEOVER_FINAL and self.context.estado!=FINISH:
             self.context.timer-=dt
             self.context.timer = max(self.context.timer, 0.0)
-            if self.context.timer <= 1e-6:
+            if self.context.timer<=1e-6:
                 self.context.changeStatus(GAMEOVER)
         elif self.context.estado==GAMEOVER:
-            if self.context.timer <= 1e-6:
+            if self.context.timer<=1e-6:
                 if self.context.player.speed<=1e-6:
                     self.context.changeStatus(GAMEOVER_FINAL)
             else:
@@ -235,6 +235,7 @@ class Juego:
                 acumulado=0.0
             if pasos>0:
                 media_update+=((time.perf_counter()-t)/pasos-media_update)*0.1
+            self.audio.actualizar()
 
             #draw a su ritmo, con 4 ms de margen para no perder el turno por poco
             if inicio_frame-ultimo_dibujo>=periodo_dibujo-0.004:

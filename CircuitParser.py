@@ -56,6 +56,7 @@ class CircuitParser:
 
         self.last_segment=0
         self.current_tramo=None
+        self.ultimo_x_linea={}
 
     # ============================================================
     # LOAD
@@ -63,6 +64,7 @@ class CircuitParser:
 
     def load(self, filename):
         inicio = len(self.context.road.segments)
+        self.ultimo_x_linea = {}
 
         with open(filename, "r", encoding="utf-8") as f:
             for linea in f:
@@ -78,6 +80,7 @@ class CircuitParser:
 
     def cargar_generador(self, filename, comandos_por_paso=15):
         inicio = len(self.context.road.segments)
+        self.ultimo_x_linea = {}
 
         with open(filename, "r", encoding="utf-8") as f:
             n = 0
@@ -97,9 +100,12 @@ class CircuitParser:
 
     def aplicar_lineas_pendientes(self, inicio):
         fin = len(self.context.road.segments) - 1
-        for nombre, position, x in self.pending_lines:
+        for nombre, position, x, desde, segments in self.pending_lines:
             perfil = self.line_profiles[nombre]
-            self.context.road.addLine(Line(perfil, position, x), inicio, fin)
+            hasta = fin
+            if segments is not None:
+                hasta = min(fin, desde + segments - 1)
+            self.context.road.addLine(Line(perfil, position, x), desde, hasta)
         self.pending_lines = []
 
     # ============================================================
@@ -137,8 +143,11 @@ class CircuitParser:
 
         position = data.get("position", 0.0)
         x = data.get("x", 0.0)
+        # empieza donde aparece; con "segments" dura esos segmentos y sin el, hasta el final del fichero
+        desde = len(self.context.road.segments)
+        segments = self.get_segments(data)
 
-        self.pending_lines.append((nombre, position, x))
+        self.pending_lines.append((nombre, position, x, desde, segments))
 
     # ============================================================
     # BLOCK
@@ -231,6 +240,11 @@ class CircuitParser:
 
         pattern = self.parse_pattern(data)
 
+        # media anchura de la mediana (0 sin mediana)
+        mediana = data.get("mediana", 0.0)
+        for s in pattern:
+            s.mediana = mediana
+
         self.context.road.add(pattern)
 
         self.current_tramo = self.context.road.segments[start:]
@@ -264,12 +278,19 @@ class CircuitParser:
 
         params["side"] = self.get_side(command)
 
+        antes = len(self.objects)
         self.objects = MapGenerator.objects(
             self.objects,
             tramo,
             image,
             **params
         )
+
+        # cada poste guarda el x del anterior de su linea: el vano que queda detras de la camara sale de ahi
+        if params["linea"] is not None:
+            for obj in self.objects[antes:]:
+                obj.cable_x_anterior = self.ultimo_x_linea.get(params["linea"], obj.x_rel)
+                self.ultimo_x_linea[params["linea"]] = obj.x_rel
 
     # ============================================================
     # V
@@ -504,7 +525,7 @@ class CircuitParser:
             repeats=repeats,
             segments=segments,
             slope=slope,
-            w=self.context.escenario.ancho_defecto
+            w=data.get("w", self.context.escenario.ancho_defecto)
         )
 
         self.current_tramo = self.context.road.segments[start:]

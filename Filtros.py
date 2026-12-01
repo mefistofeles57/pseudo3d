@@ -25,7 +25,28 @@ def color_tono(r,g,b):
     rr,gg,bb=colorsys.hls_to_rgb(h,l*0.6,s*0.75)
     return (int(rr*255),int(gg*255),int(bb*255))
 
-def aplicar(surf,nombre,conservar=None):
+def hex_a_rgb(c):
+    return (int(c[1:3],16),int(c[3:5],16),int(c[5:7],16))
+
+def cambiar_paleta(surf,cambios):
+    #cada color de origen pasa a su destino. En dos pasadas: si no, un color recien cambiado podria
+    #volver a cambiarse (en la caseta amarilla el rojo pasa a amarillo y el amarillo del borde a azul)
+    out=surf.copy()
+    pa=pygame.PixelArray(out)
+    marcas=[]
+    for i,(origen,destino) in enumerate(cambios):
+        #color de paso que no usa ningun dibujo
+        marca=(1,2,3+i)
+        pa.replace(hex_a_rgb(origen),marca)
+        marcas.append((marca,hex_a_rgb(destino)))
+    for marca,destino in marcas:
+        pa.replace(marca,destino)
+    pa.close()
+    return out
+
+def aplicar(surf,nombre,conservar=None,cambios=None):
+    if nombre=="paleta":
+        return cambiar_paleta(surf,cambios)
     out=surf.copy()
     datos=pygame.image.tobytes(out,"RGBA")
     colores=set(memoryview(datos).cast("I"))

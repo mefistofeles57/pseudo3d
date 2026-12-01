@@ -5,6 +5,7 @@ class VisualObjProfile:
         self.shadow_width_factor=1.4
         self.shadow_height=0.05
         self.shadow_offset_z=0.0
+        self.shadow_offset_x=0.0    # desplazamiento lateral de la sombra, en fracciones de su ancho (negativo: izquierda)        
         self.cache=None
         self.collide_radius=0.0
         self.collide_radius2=0.0

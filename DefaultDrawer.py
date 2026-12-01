@@ -79,6 +79,13 @@ class DefaultDrawer:
             nivel=self.nivelLuz(c,vs)
             if nivel>0:
                 road_color=self.iluminar(road_color,nivel,profile)
+
+        nivel_t=0
+        if profile.trasera_color!=None:
+            nivel_t=self.nivelTrasera(c,vs)
+            if nivel_t>0:
+                road_color=self.iluminar(road_color,nivel_t,profile,profile.trasera_color)
+
         num_osc=len(profile.outside_colors)
         outside_color=profile.outside_colors[vs.index%num_osc]
         brillo=self.brillo(vs.start.z-c.z,c.view_distance)
@@ -112,11 +119,11 @@ class DefaultDrawer:
             pc2_f.x+=vs.w0*pc2.z
             pc1_f.x+=vs.w1*pc1.z
             
-            self.draw_road(surface,c,vs,pc1_despl,pc2_despl,road_color,brillo,(a,a),(a,a),nivel)
-            self.draw_road(surface,c,vs,pc1_f,pc2_f,road_color,brillo,(a,a),(a,a),nivel)
+            self.draw_road(surface,c,vs,pc1_despl,pc2_despl,road_color,brillo,(a,a),(a,a),nivel,nivel_t=nivel_t)
+            self.draw_road(surface,c,vs,pc1_f,pc2_f,road_color,brillo,(a,a),(a,a),nivel,nivel_t=nivel_t)
         else:
             self.draw_exterior(surface,c,vs,pc1,pc2,outside_color)
-            self.draw_road(surface,c,vs,pc1,pc2,road_color,brillo,(a,a),(a,a),nivel)
+            self.draw_road(surface,c,vs,pc1,pc2,road_color,brillo,(a,a),(a,a),nivel,outside_color,nivel_t=nivel_t)
 
         #dibujos
         #solo no tiene clipping
@@ -169,7 +176,7 @@ class DefaultDrawer:
             puntos=((pc1.x,pc1.y),(pc1.x-g1,pc1.y),(pc2.x-g0,pc2.y),(pc2.x,pc2.y))
             self.pinta(surface,puntos,outside_color)
 
-    def draw_road(self,surface:pygame.Surface,c:Camera,vs:VisibleSegment,pc1,pc2,road_color,brillo,arcen_izq,arcen_der,nivel=0):
+    def draw_road(self,surface:pygame.Surface,c:Camera,vs:VisibleSegment,pc1,pc2,road_color,brillo,arcen_izq,arcen_der,nivel=0,outside_color=None,nivel_t=0):
                 
         profile=vs.visualProfile
 
@@ -189,6 +196,8 @@ class DefaultDrawer:
             if color_arcen!=None:
                 if nivel>0:
                     color_arcen=self.iluminar(color_arcen,nivel,profile)
+                if nivel_t>0:
+                    color_arcen=self.iluminar(color_arcen,nivel_t,profile,profile.trasera_color)
                 color_arcen=(
                     min(255,color_arcen[0]*brillo),
                     min(255,color_arcen[1]*brillo),
@@ -208,6 +217,11 @@ class DefaultDrawer:
                 pl3=Point(pc2.x+((vs.w0)*pc2.z),pc2.y)
                 puntos=(pl1.list2d(),pl2.list2d(),pl3.list2d(),pl4.list2d())
                 self.pinta(surface,puntos,color_arcen)
+        #mediana: franja central con el color del exterior, por debajo de las lineas
+        if vs.mediana>0.0 and outside_color!=None:
+            m=vs.mediana
+            puntos=((pc1.x-m*pc1.z,pc1.y),(pc1.x+m*pc1.z,pc1.y),(pc2.x+m*pc2.z,pc2.y),(pc2.x-m*pc2.z,pc2.y))
+            self.pinta(surface,puntos,outside_color)
         #lineas
         for linea in c.context.road.getLines(vs.index):
             item=linea.getPoints(vs,pc1,pc2)
@@ -294,7 +308,7 @@ class DefaultDrawer:
             if y+max_h>y_cerca:
                 y=y_cerca-max_h
 
-        x=pp1.x - width // 2
+        x=pp1.x - width // 2 + width*profile.shadow_offset_x
         pygame.draw.ellipse(
             self.shadow_surface,
             (shadow_color[0], shadow_color[1], shadow_color[2], shadow_alpha),      # RGBA
@@ -465,8 +479,29 @@ class DefaultDrawer:
                 nivel+=1
         return nivel
 
-    def iluminar(self,color,nivel,profile):
+    def nivelTrasera(self,c,vs):
+        #reflejo rojo detras de cada coche, mas fuerte pegado a el
+        profile=vs.visualProfile
+        zc=(vs.start.z+vs.end.z)/2
+        luz=0.0
+        for z in c.frame_data.faros[1:]:
+            t=z-zc
+            if t>profile.trasera_inicio and t<profile.trasera_fin:
+                #sube desde debajo del coche hasta el pico y luego se apaga
+                if t<profile.trasera_pico:
+                    f=(t-profile.trasera_inicio)/(profile.trasera_pico-profile.trasera_inicio)
+                else:
+                    f=1.0-(t-profile.trasera_pico)/(profile.trasera_fin-profile.trasera_pico)
+                luz+=profile.trasera_intensidad*f
+        nivel=0
+        for umbral in profile.luz_umbrales:
+            if luz>=umbral:
+                nivel+=1
+        return nivel
+
+    def iluminar(self,color,nivel,profile,lc=None):
         #mezcla el color hacia el de la luz segun el nivel
         k=profile.luz_mezcla[nivel]
-        lc=profile.luz_color
+        if lc is None:
+            lc=profile.luz_color
         return (color[0]+(lc[0]-color[0])*k,color[1]+(lc[1]-color[1])*k,color[2]+(lc[2]-color[2])*k)

@@ -3,7 +3,7 @@ import math
 from ImageCache import ImageCache
 from Object import Object
 from VisualObjProfile import VisualObjProfile
-from TempObject import Humo
+from TempObject import Humo,Chispa
 from Material import Material
 from Car import Car
 from Road import Segment
@@ -19,10 +19,12 @@ FR_LLANO=0
 FR_CAR=10
 FR_CAB=5
 FR_LUZ=15
-FR_RUEDAS=16
+FR_TRASERA=16
+FR_RUEDAS=17
 FR_RUEDAS_NUM=5
-FR_LUCES_BASE=15     # índice del primer frame de luces en la animación (después de los 15 cuerpos)
-FR_RUEDAS_BASE=30    # índice del primer frame de ruedas (después de los 15 de luces)
+FR_LUCES_BASE=15      # 15 capas de freno (después de los 15 cuerpos)
+FR_TRASERAS_BASE=30   # 15 capas de luz trasera
+FR_RUEDAS_BASE=45     # ruedas
 FR_RUEDAS_VEL=3.0    # fases del patrón de ruedas por unidad recorrida
 FR_GIRO_EXTREMO=15   # frames pulsando hasta llegar al extremo
 FR_GIRO_MAX=20       # tope del contador: FR_GIRO_MAX-FR_GIRO_EXTREMO frames de giro suave al soltar
@@ -66,6 +68,13 @@ class Player(Car):
             capa.blit(luz,self.despl_luz(i))
             luces.append(capa)
 
+        trasera=f[FR_TRASERA]
+        traseras=[]
+        for i in range(15):
+            capa=pygame.Surface((64,64),pygame.SRCALPHA)
+            capa.blit(trasera,self.despl_luz(i))
+            traseras.append(capa)
+
         ruedas=[]
         for i in range(15):
             for k in range(FR_RUEDAS_NUM):
@@ -76,8 +85,7 @@ class Player(Car):
                 ruedas.append(capa)
 
         #con 2 muestras en la tabla el coche siempre usa scale_max: su tamaño en pantalla no depende del fov
-        self.cache.newAnimation("coche",coches+luces+ruedas,(0.5,1.0),True,0.35)
-
+        self.cache.newAnimation("coche",coches+luces+traseras+ruedas,(0.5,1.0),True,0.35)
 
         self.load_metadata(self.cache)
 
@@ -150,8 +158,11 @@ class Player(Car):
 
         #road width
         self.cur_width=0.0
-        
 
+        #chispas
+        self.cache_humo.addAnimation("chispas","chispas.png",(0.5,1.0),0.2,True,False,16,16)
+        self.chispas_interval=0.05
+        self.chispas_timer=0.0
 
     def update(self, dt):
         self.sync_side(self.context)
@@ -236,8 +247,11 @@ class Player(Car):
                 else:
                     self.frame=base+nivel+2                
             
-            # capas: luces de freno y patrón de ruedas (frames extra de la misma animación)
+            # capas: luces traseras (de noche), luces de freno y patrón de ruedas
             capas=[]
+            vs=self.getVS(self.context)
+            if vs is not None and vs.visualProfile.luz_color is not None:
+                capas.append(FR_TRASERAS_BASE+self.frame)
             if k_freno:
                 capas.append(FR_LUCES_BASE+self.frame)
             self.ruedas_fase+=self.speed*dt*FR_RUEDAS_VEL
@@ -254,6 +268,7 @@ class Player(Car):
                 self.physics(acelerador,freno,volante,dt)
 
                 dz=self.speed*dt
+                self.chispas_timer+=dt
                 self.collide(dz,self.vx*dt,self.context)
 
                 dz=self.speed*dt
@@ -346,6 +361,38 @@ class Player(Car):
             self.context.frame_data.tempobjbuffer.append(h)
 
 
+    def chispas(self,lado):
+        #un par de chispas en el costado que roza, como mucho cada chispas_interval
+        if self.chispas_timer<self.chispas_interval:
+            return
+        self.chispas_timer=0.0
+        cache=self.profile_humo.cache
+        flip=lado==1
+        nombre="chispas"
+        if flip:
+            nombre="chispas.flip"
+        metadata=cache.metadata[nombre]
+        for dz,dvx in ((0.3,0.5),(0.3,0.7)):
+            c=Chispa(self.x_rel-lado*0.1,self.z+dz,self.speed*0.95,-lado*dvx,metadata,flip=flip)
+            c.profile=self.profile_humo
+            c.side=self.side
+            self.context.frame_data.tempobjbuffer.append(c)
+
+
+    def humo_choque(self):
+        #nube de humo delante del coche: bocanadas en abanico, casi quietas
+        cache=self.profile_humo.cache
+        for dx,dz,vx in ((-0.12,0.25,-0.3),(0.0,0.3,0.0),(0.12,0.25,0.3),(-0.05,0.35,-0.15),(0.05,0.35,0.15)):
+            flip=dx<0.0
+            nombre="humo"
+            if flip:
+                nombre="humo.flip"
+            h=Humo(self.x_rel+dx,self.z+dz,0.5,vx,cache.metadata[nombre],flip=flip)
+            h.life=0.8
+            h.profile=self.profile_humo
+            h.side=self.side
+            self.context.frame_data.tempobjbuffer.append(h)
+            
     def cambio_marcha(self):
         self.context.root.audio.playSound("marcha")
 
@@ -378,6 +425,10 @@ class Player(Car):
         else:
             material_d=2
         nummaterial=max(material_i,material_d)
+        #la mediana frena como el exterior
+        if vs.mediana>0.0:
+            if abs(self.x_rel-0.05)<vs.mediana or abs(self.x_rel+0.05)<vs.mediana:
+                nummaterial=2
         if nummaterial==0:
             material=profile.road_material
         elif nummaterial==1:
@@ -408,7 +459,7 @@ class Player(Car):
         self.volante = 0.0
         self.context.root.audio.stopSound("derrape")
         self.context.root.audio.engine.stop()
-    
+        self.context.root.audio.parar_rivales()    
 
     def check_segment_events(self):
         vs=self.getVS(self.context)

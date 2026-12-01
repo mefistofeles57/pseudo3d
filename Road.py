@@ -32,6 +32,8 @@ class Segment:
         #medio ancho de carretera al inicio y al final del segmento
         self.w0=w0
         self.w1=w1
+        #media anchura de la mediana (0 sin mediana)
+        self.mediana=0.0
 
     #calculo de curva. Cambia en los forks según la rama
     def curve_for(self,side):
@@ -85,6 +87,7 @@ class VisibleSegment:
         self.events = s.events
         self.w0=s.w0
         self.w1=s.w1
+        self.mediana=s.mediana
 
         self.type=s.type
         if s.type==Segment.FORK:

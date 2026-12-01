@@ -203,6 +203,8 @@ class Car(Object,ABC):
             recorte=min(1.0,self.RECORTE_ALCANCE*detras.factor_masa(delante))
             detras.speed=detras.speed*(1.0-recorte)
             delante.speed=delante.speed+self.EMPUJON_ALCANCE*dv*delante.factor_masa(detras)
+        self.chispas(lado)
+        other.chispas(-lado)
         self.context.root.audio.playSound("choque",once=True)
         #golpe lateral entre coches: los dos pierden algo de velocidad, el que menos pesa más
         if not alcance:
@@ -218,13 +220,25 @@ class Car(Object,ABC):
             return
         if de_frente:
             self.speed=0.0
+            self.humo_choque()
         else:
             self.speed=self.speed*(1.0-self.RECORTE_DECORADO)
             #el decorado no se mueve: solo cuenta la parte fija y lo que yo ya me alejaba
             self.vx=lado*(self.EMPUJE_FIJO+max(0.0,v_yo*lado))
+            self.chispas(lado)
         if self.type==Car.PLAYER and self.speed<self.UMBRAL_STUCK:
             if self.context!=None and self.context.estado==NORMAL:
                 self.context.root.audio.playSound("crash")
                 self.context.changeStatus(STUCK)
                 return
         self.context.root.audio.playSound("choque",once=True)
+
+
+
+    #chispas al rozar. lado: 1 si el obstaculo queda a mi izquierda, -1 a mi derecha
+    def chispas(self,lado):
+        pass
+
+    #humo delante del coche al chocar de frente
+    def humo_choque(self):
+        pass

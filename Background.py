@@ -15,7 +15,7 @@ def a_color_clave(img):
     return sup
 
 class Background:
-    def __init__(self,img,rolling,v_mov,mov,context:"GameContext",bg_color=(0,0,0),x=0.0,y=0.0,resize=1.0,color_clave=False):
+    def __init__(self,img,rolling,v_mov,mov,context:"GameContext",bg_color=(0,0,0),x=0.0,y=0.0,resize=1.0,color_clave=False,vmov_factor=1.0):
         self.img=img
         self.f_img1=pygame.image.load(str(img)).convert_alpha()
         #escalar la imagen
@@ -40,22 +40,32 @@ class Background:
 
         self.alpha=255
         self.f_img1.set_alpha(255, pygame.RLEACCEL)
+        self.vmov_factor=vmov_factor
 
-
-
+    #actualiza la posicion del fondo
+    #move_x cuanto ha girado el coche; pos_y la posicion real del horizonte
     def update(self,move_x,pos_y):
+        #cambia x segun el factor de movimiento (mov)
         self.x+=move_x*(self.mov*-1)
 
+        #si es continuo
         if self.rolling:
             img=self.f_img1
+            #si se sale de la pantalla hace el swap
             if self.x+img.get_width()<self.w:
                 self.x+=img.get_width()
                 self.swapFondo()
             elif self.x-img.get_width()>0:
                 self.x-=img.get_width()
                 self.swapFondo()
+        #si se mueve en vertical
         if self.v_mov:
-            self.y_t=pos_y+(self.y-self.context.camera.horizon)
+            #diferencia entre el horizonte real y el "medio"
+            dif_y=pos_y-self.context.camera.horizon
+            #desplazamiento con el horizonte
+            desp_y=(self.y-self.context.camera.horizon)
+            #la distancia entre el horizonte "medio" y el real es inversamente proporcional a vmov_factor
+            self.y_t=self.context.camera.horizon+dif_y/self.vmov_factor+desp_y
 
     def draw(self,s:pygame.Surface,fase=0.0):
         img_h=self.f_img1.get_height()

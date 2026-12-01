@@ -1,6 +1,6 @@
 import pygame
 from MapGenerator import MapGenerator
-from Escenario import RecursosEscenario,Bosque,DesiertoRoca,Pradera,Noche
+from Escenario import RecursosEscenario,Bosque,DesiertoRoca,Pradera,Noche,Playa
 from Road import Road,LineProfile
 from Camera import Camera
 from Player import Player
@@ -30,6 +30,7 @@ class GameContext:
             "desierto_roca": DesiertoRoca(self,self.recursos_escenario),
             "pradera": Pradera(self,self.recursos_escenario),
             "noche": Noche(self,self.recursos_escenario),
+            "playa": Playa(self,self.recursos_escenario),
         }
         self.escenario=self.escenarios["bosque"]
 
@@ -126,6 +127,15 @@ class GameContext:
         farola_profile.luz_hacia_centro=0.25
         farola_profile.luz_escalones=[(1.0,0.2),(0.7,0.35),(0.4,0.5)]        
 
+        palmera_profile=VisualObjProfile()
+        palmera_profile.shadow_color=(0,0,0)
+        palmera_profile.shadow_alpha=80
+        palmera_profile.shadow_width_factor=1.4
+        palmera_profile.shadow_height=0.2
+        palmera_profile.shadow_offset_x=-0.3
+        palmera_profile.collide_radius=0.07
+        palmera_profile.collide_radius2=0.07*0.07
+
         MapGenerator.setObjProfile(default_profile)
 
         discontinua_blanca = LineProfile(grosor=0.03, offset=0, freq=2, color=[(255,255,255),None])
@@ -147,6 +157,7 @@ class GameContext:
                 "valla": valla_profile,
                 "poste_cable": poste_cable_profile,
                 "farola": farola_profile,
+                "palmera": palmera_profile
             },
             line_profiles={
                 "discontinua_blanca": discontinua_blanca,
@@ -155,7 +166,7 @@ class GameContext:
                 "continua_arena": continua_arena,
                 "discontinua_amarilla": discontinua_amarilla,
                 "continua_amarilla": continua_amarilla,
-            },
+                "piano_relieve": LineProfile(grosor=0.05, offset=0, freq=2, color=[(196,190,178),(150,48,42)]),            },
             scene_profiles=self.escenarios
         )
         self.parser=parser

@@ -1,6 +1,7 @@
 # /// script
 # dependencies = [
 #  "pygame-ce",
+#  "numpy",
 # ]
 # ///
 # pygbag (versión web) solo instala las dependencias declaradas en este bloque

@@ -112,6 +112,8 @@ class Camera:
         for item in listaobjs:
             item.update(dt)
 
+        self.context.root.audio.actualizar_rivales(self.context)
+
         #eliminar objetos temporales muertos
         self.remove_dead_objects()
 
@@ -447,8 +449,7 @@ class Camera:
                 if item.cable_inicio:
                     continue
                 prof=item.profile
-                self.drawCable(s,item.z-prof.cable_vano,item.x_rel,item.z,item.x_rel,prof)
-
+                self.drawCable(s,item.z-prof.cable_vano,item.cable_x_anterior,item.z,item.x_rel,prof)
 
     #crea el gradiente del fondo con lineas calculando los colores intermedios
     def create_vertical_gradient(self,width, height, top_color, bottom_color):

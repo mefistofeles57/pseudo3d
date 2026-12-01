@@ -54,8 +54,15 @@ class Enemy(TempObject,Car):
             self.sync_side(self.context)
             vs=self.getVS(self.context)
             player=self.context.player
+
+            
             #mata al enemigo si se termina la rama donde no está el player 
-            rama_jugador=player.side or player.last_side
+
+            #la rama del jugador: la actual, o la ultima solo si ya ha pasado el fork (va por delante del rival).
+            #si aun no ha llegado, last_side es del fork anterior y no vale
+            rama_jugador=player.side
+            if rama_jugador==0 and player.z>self.z:
+                rama_jugador=player.last_side
             if self.last_side!=0 and rama_jugador!=0 and self.last_side!=rama_jugador:
                 enemigo_dentro=vs is not None and vs.type==Segment.FORK
                 jugador_fuera=player.side==0
@@ -149,20 +156,28 @@ class Enemy(TempObject,Car):
             self.x_rel += self.vx * dt
             self.z+=self.speed*dt
 
-            #freno y patron de ruedas
-
+            #luces traseras (de noche), freno y patron de ruedas
             capas=[]
+            vs=self.getVS(self.context)
+            if vs is not None and vs.visualProfile.luz_color is not None:
+                capas.append(2*self.N_CUERPOS+self.frame)
             if self.frenando:
                 capas.append(self.N_CUERPOS+self.frame)
             self.ruedas_fase+=self.speed*dt*self.RUEDAS_VEL
             fase=int(self.ruedas_fase)%self.N_RUEDAS
-            capas.append(2*self.N_CUERPOS+self.frame*self.N_RUEDAS+fase)
+            capas.append(3*self.N_CUERPOS+self.frame*self.N_RUEDAS+fase)
             self.capas=tuple(capas)
-
+            
             #si va por la otra rama y este avance lo saca del fork, muere ya:
             #en el siguiente dibujado ya no tendría el desplazamiento de su rama y aparecería en la del jugador
             vs=self.getVS(self.context)
-            rama_jugador=player.side or player.last_side
+
+            #la rama del jugador: la actual, o la ultima solo si ya ha pasado el fork (va por delante del rival).
+            #si aun no ha llegado, last_side es del fork anterior y no vale
+            rama_jugador=player.side
+            if rama_jugador==0 and player.z>self.z:
+                rama_jugador=player.last_side
+
             otra_rama=self.last_side!=0 and rama_jugador!=0 and self.last_side!=rama_jugador
             if otra_rama and vs!=None and vs.type==Segment.FORK and self.z>=vs.end.z:
                 segmentos=self.context.road.segments

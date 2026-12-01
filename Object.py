@@ -37,7 +37,8 @@ class Object:
         #relacionado con el dibujado de cables
         self.linea=None
         self.cable_inicio=False
-                
+        self.cable_x_anterior=0.0   # x del poste anterior de la linea, lo rellena el parser
+                    
     def load_metadata(self,cache):
         self.metadata=cache.metadata[self.img]
 

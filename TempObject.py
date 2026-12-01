@@ -48,3 +48,26 @@ class Humo(TempObject):
 
             self.speed *= 0.98 ** (dt * 60.0)
             self.vx    *= 0.95 ** (dt * 60.0)
+
+
+class Chispa(TempObject):
+    def __init__(self, x_rel, z, speed, vx, metadata, flip=False):
+        if flip:
+            img="chispas.flip"
+        else:
+            img="chispas"
+        super().__init__(x_rel, z, img)
+        self.life = 0.4
+        self.numframes=metadata.frames
+        self.collidable=False
+        self.metadata=metadata
+        self.speed=speed
+        self.vx=vx
+
+    def update(self, dt):
+        if not self.dead:
+            super().update(dt)
+            self.z += self.speed * dt
+            self.x_rel += self.vx * dt
+            self.speed *= 0.99 ** (dt * 60.0)
+            self.vx    *= 0.9 ** (dt * 60.0)

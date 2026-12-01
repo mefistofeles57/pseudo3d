@@ -24,6 +24,7 @@ class AssetStreamer:
             asset.setdefault("shadow",False)
             asset.setdefault("permanente",False)
             asset.setdefault("filtro",None)
+            asset.setdefault("suelo",None)
             self.catalogo[asset["name"]]=asset
 
         for asset in self.catalogo.values():
@@ -97,7 +98,7 @@ class AssetStreamer:
         #carga la imagen y le aplica el filtro de color si lo tiene
         img=pygame.image.load(ruta).convert_alpha()
         if asset["filtro"]!=None:
-            img=Filtros.aplicar(img,asset["filtro"],asset.get("conservar"))
+            img=Filtros.aplicar(img,asset["filtro"],asset.get("conservar"),asset.get("cambios"))
         return img
 
     def cargarAsset(self,asset):
@@ -106,29 +107,37 @@ class AssetStreamer:
         if asset["type"]=="image":
             img=self.cargarHoja(asset,ruta)
             yield
-            for _ in self.cache.generarImagen(asset["name"],img,asset["anchor"],asset["shadow"],asset["escala"]):
+            for _ in self.cache.generarImagen(asset["name"],img,asset["anchor"],asset["shadow"],asset["escala"],asset["suelo"]):
                 yield
             if asset["flip"]:
                 img2=pygame.transform.flip(img,True,False)
                 ancla=(1-asset["anchor"][0],asset["anchor"][1])
-                for _ in self.cache.generarImagen(asset["name"]+".flip",img2,ancla,asset["shadow"],asset["escala"]):
+                for _ in self.cache.generarImagen(asset["name"]+".flip",img2,ancla,asset["shadow"],asset["escala"],asset["suelo"]):
                     yield
         else:
             hoja=self.cargarHoja(asset,ruta)
             yield
             frames=self.cache.load_frames(hoja,asset["ancho"],asset["alto"])
 
-            for _ in self.cache.generarAnimacion(asset["name"],frames,asset["anchor"],asset["shadow"],asset["escala"]):
+            for _ in self.cache.generarAnimacion(asset["name"],frames,asset["anchor"],asset["shadow"],asset["escala"],asset["suelo"]):
                 yield
             if asset["flip"]:
                 hoja2=pygame.transform.flip(hoja,True,False)
                 frames2=list(reversed(self.cache.load_frames(hoja2,asset["ancho"],asset["alto"])))
                 ancla=(1-asset["anchor"][0],asset["anchor"][1])
-                for _ in self.cache.generarAnimacion(asset["name"]+".flip",frames2,ancla,asset["shadow"],asset["escala"]):
+                for _ in self.cache.generarAnimacion(asset["name"]+".flip",frames2,ancla,asset["shadow"],asset["escala"],asset["suelo"]):
                     yield
 
     def procesarCompleto(self):
         for _ in self.procesar():
             pass
 
-
+    def cargarHoja(self,asset,ruta):
+        #carga la imagen y le aplica el filtro de color si lo tiene
+        img=pygame.image.load(ruta).convert_alpha()
+        #los cambios de paleta van antes del filtro (coches de color de noche)
+        if asset.get("cambios") is not None and asset["filtro"]!="paleta":
+            img=Filtros.cambiar_paleta(img,asset["cambios"])
+        if asset["filtro"]!=None:
+            img=Filtros.aplicar(img,asset["filtro"],asset.get("conservar"),asset.get("cambios"))
+        return img

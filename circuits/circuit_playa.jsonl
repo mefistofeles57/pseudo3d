@@ -1,0 +1,600 @@
+{"command": "escenario", "tipo": "playa"}
+{"command": "LINE", "profile": "piano_relieve", "position": -1.0, "x": 0.0}
+{"command": "LINE", "profile": "piano_relieve", "position": 1.0, "x": 0.0}
+{"command": "LINE", "profile": "continua_blanca", "position": -1.0, "x": 0.09}
+{"command": "LINE", "profile": "continua_blanca", "position": 1.0, "x": -0.09}
+{"command": "block", "name": "entrada"}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.6666666666666666, "x": 0.0, "segments": 30}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.3333333333333333, "x": 0.0, "segments": 30}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.01, "segments": 30}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.3333333333333333, "x": 0.0, "segments": 30}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.6666666666666666, "x": 0.0, "segments": 30}
+{"command": "R", "segments": 20, "w0": 1.0, "w1": 2.0}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "R", "segments": 10}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "CHK", "segment": 0, "z": 0.25, "time": 60.0}
+{"command": "MK", "segment": 0, "img": "parrilla", "x": -2.0, "z": 0.25, "w": 0.5, "h": 0.5}
+{"command": "MK", "segment": 0, "img": "parrilla", "x": -1.5, "z": 0.25, "w": 0.5, "h": 0.5}
+{"command": "MK", "segment": 0, "img": "parrilla", "x": -1.0, "z": 0.25, "w": 0.5, "h": 0.5}
+{"command": "MK", "segment": 0, "img": "parrilla", "x": -0.5, "z": 0.25, "w": 0.5, "h": 0.5}
+{"command": "MK", "segment": 0, "img": "parrilla", "x": 0.0, "z": 0.25, "w": 0.5, "h": 0.5}
+{"command": "MK", "segment": 0, "img": "parrilla", "x": 0.5, "z": 0.25, "w": 0.5, "h": 0.5}
+{"command": "MK", "segment": 0, "img": "parrilla", "x": 1.0, "z": 0.25, "w": 0.5, "h": 0.5}
+{"command": "MK", "segment": 0, "img": "parrilla", "x": 1.5, "z": 0.25, "w": 0.5, "h": 0.5}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": -0.2, "segments": 12}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.22, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.7, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.7, "x": 0.0, "segments": 12}
+{"command": "R", "segments": 12, "mediana": 0.2}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.01, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "R", "segments": 8}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "block", "name": "curva_suave"}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": -0.2, "segments": 12}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.22, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.7, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.7, "x": 0.0, "segments": 12}
+{"command": "R", "segments": 12, "curve": "CL", "mediana": 0.2}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "playa.arbusto", "x": 0.0, "step": 2.0, "offset": 1.0, "collidable": false}
+{"command": "E", "segment": 0, "x_rel": -1.1, "speed": 9.0, "img": "enemigo.1"}
+{"command": "E", "segment": 0, "x_rel": 0.5, "speed": 9.4, "img": "enemigo.3"}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.01, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "R", "segments": 8, "curve": "CL"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": -0.2, "segments": 12}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.22, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.7, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.7, "x": 0.0, "segments": 12}
+{"command": "R", "segments": 5, "curve": "CL", "mediana": 0.2}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "block", "name": "palmeras"}
+{"command": "R", "segments": 7, "curve": "CR", "mediana": 0.2}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "curva", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.01, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "R", "segments": 8, "curve": "CR"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 5.0, "collidable": true}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": -0.2, "segments": 12}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.22, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.7, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.7, "x": 0.0, "segments": 12}
+{"command": "R", "segments": 12, "curve": "CR", "mediana": 0.2}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "playa.arbusto", "x": 0.0, "step": 2.0, "offset": 1.0, "collidable": false}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.01, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "R", "segments": 8, "curve": "CR"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "E", "segment": 3, "x_rel": -1.7, "speed": 9.0, "img": "enemigo.2"}
+{"command": "E", "segment": 3, "x_rel": -0.5, "speed": 9.3, "img": "enemigo.4"}
+{"command": "E", "segment": 3, "x_rel": 1.1, "speed": 9.6, "img": "camion", "tipo": "camion"}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": -0.2, "segments": 12}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.22, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.7, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.7, "x": 0.0, "segments": 12}
+{"command": "R", "segments": 12, "curve": "CR", "mediana": 0.2}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.01, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.3333333333333333, "x": 0.0, "segments": 8}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.6666666666666666, "x": 0.0, "segments": 8}
+{"command": "R", "segments": 8, "curve": "CR"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": -0.2, "segments": 12}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.22, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.7, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.4, "x": 0.0, "segments": 12}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.7, "x": 0.0, "segments": 12}
+{"command": "R", "segments": 12, "curve": "CR", "mediana": 0.2}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "playa.arbusto", "x": 0.0, "step": 2.0, "offset": 1.0, "collidable": false}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.6666666666666666, "x": 0.0, "segments": 583}
+{"command": "LINE", "profile": "discontinua_blanca", "position": -0.3333333333333333, "x": 0.0, "segments": 583}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.01, "segments": 583}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.3333333333333333, "x": 0.0, "segments": 583}
+{"command": "LINE", "profile": "discontinua_blanca", "position": 0.6666666666666666, "x": 0.0, "segments": 583}
+{"command": "R", "segments": 3, "curve": "CR"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "block", "name": "arbustos"}
+{"command": "R", "segments": 20}
+{"command": "O", "img": "playa.arbusto", "x": 2.45, "step": 2.0, "offset": 0.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.05, "step": 2.5, "offset": 1.25, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.45, "step": 2.0, "offset": 0.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.05, "step": 2.5, "offset": 1.875, "collidable": false}
+{"command": "R", "segments": 12, "height": "H"}
+{"command": "O", "img": "playa.arbusto", "x": 2.45, "step": 2.0, "offset": 0.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.05, "step": 2.5, "offset": 1.25, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.45, "step": 2.0, "offset": 0.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.05, "step": 2.5, "offset": 1.875, "collidable": false}
+{"command": "R", "segments": 12, "height": "D"}
+{"command": "O", "img": "playa.arbusto", "x": 2.45, "step": 2.0, "offset": 0.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.05, "step": 2.5, "offset": 1.25, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.45, "step": 2.0, "offset": 0.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.05, "step": 2.5, "offset": 1.875, "collidable": false}
+{"command": "E", "segment": 6, "x_rel": 1.7, "speed": 9.2, "img": "enemigo.1"}
+{"command": "R", "segments": 12, "height": "H"}
+{"command": "O", "img": "playa.arbusto", "x": 2.45, "step": 2.0, "offset": 0.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.05, "step": 2.5, "offset": 1.25, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.45, "step": 2.0, "offset": 0.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.05, "step": 2.5, "offset": 1.875, "collidable": false}
+{"command": "R", "segments": 12, "height": "D"}
+{"command": "O", "img": "playa.arbusto", "x": 2.45, "step": 2.0, "offset": 0.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.05, "step": 2.5, "offset": 1.25, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.45, "step": 2.0, "offset": 0.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.05, "step": 2.5, "offset": 1.875, "collidable": false}
+{"command": "R", "segments": 60, "curve": "CL"}
+{"command": "O", "img": "playa.arbusto", "x": 2.45, "step": 2.0, "offset": 0.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.05, "step": 2.5, "offset": 1.25, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.45, "step": 2.0, "offset": 0.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.05, "step": 2.5, "offset": 1.875, "collidable": false}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "E", "segment": 40, "x_rel": -0.5, "speed": 9.5, "img": "enemigo.3"}
+{"command": "E", "segment": 40, "x_rel": 1.7, "speed": 8.8, "img": "camion", "tipo": "camion"}
+{"command": "block", "name": "agua"}
+{"command": "R", "segments": 80, "curve": "CR"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 5.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 5.0, "offset": 2.5, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "playa.costa", "x": -14.0, "step": 1000.0, "offset": 0.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -13.949, "step": 1000.0, "offset": 1.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -13.8, "step": 1000.0, "offset": 2.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -13.563, "step": 1000.0, "offset": 3.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -13.245, "step": 1000.0, "offset": 4.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -12.856, "step": 1000.0, "offset": 5.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -12.403, "step": 1000.0, "offset": 6.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -11.896, "step": 1000.0, "offset": 7.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -11.342, "step": 1000.0, "offset": 8.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -10.75, "step": 1000.0, "offset": 9.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -10.128, "step": 1000.0, "offset": 10.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -9.485, "step": 1000.0, "offset": 11.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -8.83, "step": 1000.0, "offset": 12.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -8.17, "step": 1000.0, "offset": 13.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -7.515, "step": 1000.0, "offset": 14.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -6.872, "step": 1000.0, "offset": 15.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -6.25, "step": 1000.0, "offset": 16.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -5.658, "step": 1000.0, "offset": 17.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -5.104, "step": 1000.0, "offset": 18.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -4.597, "step": 1000.0, "offset": 19.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -4.144, "step": 1000.0, "offset": 20.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.755, "step": 1000.0, "offset": 21.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.437, "step": 1000.0, "offset": 22.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.2, "step": 1000.0, "offset": 23.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.051, "step": 1000.0, "offset": 24.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 25.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 26.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 27.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 28.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 29.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 30.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 31.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 32.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 33.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 34.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 35.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 36.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 37.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 38.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 39.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 40.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 41.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 42.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 43.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 44.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 45.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 46.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 47.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 48.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 49.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 50.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 51.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 52.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 53.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 54.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 55.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 56.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 57.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 58.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 59.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 60.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 61.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 62.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 63.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 64.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 65.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 66.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 67.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 68.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 69.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 70.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 71.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 72.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 73.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 74.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 75.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 76.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 77.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 78.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 79.99, "collidable": false}
+{"command": "O", "img": "surfista", "x": -7.38, "step": 1000.0, "offset": 27.62, "collidable": false, "anim": true, "frametime": 0.138}
+{"command": "O", "img": "surfista.naranja", "x": -4.89, "step": 1000.0, "offset": 29.57, "collidable": false, "anim": true, "frametime": 0.135}
+{"command": "O", "img": "surfista.verde", "x": -8.81, "step": 1000.0, "offset": 31.16, "collidable": false, "anim": true, "frametime": 0.152}
+{"command": "O", "img": "surfista.morado", "x": -6.24, "step": 1000.0, "offset": 33.55, "collidable": false, "anim": true, "frametime": 0.133}
+{"command": "O", "img": "surfista", "x": -5.85, "step": 1000.0, "offset": 35.15, "collidable": false, "anim": true, "frametime": 0.159}
+{"command": "O", "img": "surfista.naranja", "x": -8.75, "step": 1000.0, "offset": 38.55, "collidable": false, "anim": true, "frametime": 0.141}
+{"command": "O", "img": "surfista.verde", "x": -7.55, "step": 1000.0, "offset": 40.19, "collidable": false, "anim": true, "frametime": 0.137}
+{"command": "O", "img": "surfista.morado", "x": -6.2, "step": 1000.0, "offset": 43.18, "collidable": false, "anim": true, "frametime": 0.164}
+{"command": "O", "img": "surfista", "x": -7.14, "step": 1000.0, "offset": 45.15, "collidable": false, "anim": true, "frametime": 0.157}
+{"command": "O", "img": "surfista.naranja", "x": -5.9, "step": 1000.0, "offset": 47.53, "collidable": false, "anim": true, "frametime": 0.155}
+{"command": "O", "img": "surfista.verde", "x": -6.67, "step": 1000.0, "offset": 50.39, "collidable": false, "anim": true, "frametime": 0.176}
+{"command": "O", "img": "surfista.morado", "x": -5.03, "step": 1000.0, "offset": 52.3, "collidable": false, "anim": true, "frametime": 0.165}
+{"command": "O", "img": "surfista", "x": -6.37, "step": 1000.0, "offset": 55.68, "collidable": false, "anim": true, "frametime": 0.174}
+{"command": "O", "img": "surfista.naranja", "x": -5.96, "step": 1000.0, "offset": 58.51, "collidable": false, "anim": true, "frametime": 0.134}
+{"command": "O", "img": "surfista.verde", "x": -5.21, "step": 1000.0, "offset": 60.49, "collidable": false, "anim": true, "frametime": 0.138}
+{"command": "O", "img": "surfista.morado", "x": -4.19, "step": 1000.0, "offset": 62.55, "collidable": false, "anim": true, "frametime": 0.134}
+{"command": "O", "img": "surfista", "x": -7.3, "step": 1000.0, "offset": 65.5, "collidable": false, "anim": true, "frametime": 0.148}
+{"command": "O", "img": "surfista.naranja", "x": -8.66, "step": 1000.0, "offset": 68.32, "collidable": false, "anim": true, "frametime": 0.135}
+{"command": "O", "img": "surfista.verde", "x": -8.7, "step": 1000.0, "offset": 70.62, "collidable": false, "anim": true, "frametime": 0.165}
+{"command": "O", "img": "surfista.morado", "x": -7.58, "step": 1000.0, "offset": 73.63, "collidable": false, "anim": true, "frametime": 0.149}
+{"command": "O", "img": "surfista", "x": -4.3, "step": 1000.0, "offset": 75.59, "collidable": false, "anim": true, "frametime": 0.148}
+{"command": "O", "img": "surfista.naranja", "x": -8.71, "step": 1000.0, "offset": 78.2, "collidable": false, "anim": true, "frametime": 0.168}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "curva", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "R", "segments": 30}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 5.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 5.0, "offset": 2.5, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 0.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 1.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 2.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 3.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.0, "step": 1000.0, "offset": 4.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.051, "step": 1000.0, "offset": 5.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.2, "step": 1000.0, "offset": 6.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.437, "step": 1000.0, "offset": 7.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -3.755, "step": 1000.0, "offset": 8.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -4.144, "step": 1000.0, "offset": 9.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -4.597, "step": 1000.0, "offset": 10.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -5.104, "step": 1000.0, "offset": 11.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -5.658, "step": 1000.0, "offset": 12.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -6.25, "step": 1000.0, "offset": 13.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -6.872, "step": 1000.0, "offset": 14.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -7.515, "step": 1000.0, "offset": 15.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -8.17, "step": 1000.0, "offset": 16.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -8.83, "step": 1000.0, "offset": 17.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -9.485, "step": 1000.0, "offset": 18.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -10.128, "step": 1000.0, "offset": 19.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -10.75, "step": 1000.0, "offset": 20.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -11.342, "step": 1000.0, "offset": 21.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -11.896, "step": 1000.0, "offset": 22.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -12.403, "step": 1000.0, "offset": 23.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -12.856, "step": 1000.0, "offset": 24.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -13.245, "step": 1000.0, "offset": 25.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -13.563, "step": 1000.0, "offset": 26.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -13.8, "step": 1000.0, "offset": 27.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -13.949, "step": 1000.0, "offset": 28.99, "collidable": false}
+{"command": "O", "img": "playa.costa", "x": -14.0, "step": 1000.0, "offset": 29.99, "collidable": false}
+{"command": "O", "img": "surfista.verde", "x": -7.01, "step": 1000.0, "offset": 0.5, "collidable": false, "anim": true, "frametime": 0.176}
+{"command": "O", "img": "surfista.morado", "x": -6.75, "step": 1000.0, "offset": 2.81, "collidable": false, "anim": true, "frametime": 0.157}
+{"command": "block", "name": "casas"}
+{"command": "R", "segments": 25, "height": "H"}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 2.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 4.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 8.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 10.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 14.0, "collidable": true}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 5.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 5.0, "offset": 2.5, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -3.9, "step": 8.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.9, "step": 8.0, "offset": 6.0, "collidable": true, "profile": "palmera"}
+{"command": "E", "segment": 15, "x_rel": 1.1, "speed": 9.2, "img": "enemigo.2"}
+{"command": "R", "segments": 25, "height": "D"}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 2.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 4.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 8.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 10.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 14.0, "collidable": true}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 5.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 5.0, "offset": 2.5, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -3.9, "step": 8.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.9, "step": 8.0, "offset": 6.0, "collidable": true, "profile": "palmera"}
+{"command": "R", "segments": 50, "curve": "CL"}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 2.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 4.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 8.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 10.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 14.0, "collidable": true}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 5.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 5.0, "offset": 2.5, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -3.9, "step": 8.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.9, "step": 8.0, "offset": 6.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "E", "segment": 15, "x_rel": -1.1, "speed": 9.0, "img": "enemigo.4"}
+{"command": "E", "segment": 15, "x_rel": 0.5, "speed": 9.4, "img": "enemigo.1"}
+{"command": "E", "segment": 15, "x_rel": 1.7, "speed": 9.8, "img": "enemigo.3"}
+{"command": "block", "name": "carteles"}
+{"command": "R", "segments": 50}
+{"command": "O", "img": "playa.cartel.cool", "x": -2.9, "step": 3.0, "offset": 8.0, "segments": 22}
+{"command": "O", "img": "playa.cartel.cool", "x": -2.9, "step": 3.0, "offset": 30.0, "segments": 44}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 5.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 5.0, "offset": 2.5, "collidable": true, "profile": "palmera"}
+{"command": "block", "name": "mas_casas"}
+{"command": "R", "segments": 50, "curve": "CR"}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 2.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 4.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 8.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 10.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 14.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.verde", "x": 2.9, "step": 16.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.azul", "x": 2.9, "step": 16.0, "offset": 2.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.roja", "x": 2.9, "step": 16.0, "offset": 4.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.verde", "x": 2.9, "step": 16.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.amarilla", "x": 2.9, "step": 16.0, "offset": 8.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.roja", "x": 2.9, "step": 16.0, "offset": 10.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.azul", "x": 2.9, "step": 16.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.amarilla", "x": 2.9, "step": 16.0, "offset": 14.0, "collidable": true}
+{"command": "O", "img": "palmera.1", "x": 3.9, "step": 8.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 3.9, "step": 8.0, "offset": 4.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -3.9, "step": 8.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.9, "step": 8.0, "offset": 6.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "curva", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "E", "segment": 12, "x_rel": 1.1, "speed": 9.4, "img": "enemigo.2"}
+{"command": "E", "segment": 45, "x_rel": -0.5, "speed": 9.3, "img": "enemigo.4"}
+{"command": "E", "segment": 45, "x_rel": 1.1, "speed": 9.6, "img": "camion", "tipo": "camion"}
+{"command": "block", "name": "curva_media"}
+{"command": "R", "segments": 45, "curve": "CL"}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 2.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 4.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 16.0, "offset": 8.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 16.0, "offset": 10.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 16.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 16.0, "offset": 14.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.verde", "x": 2.9, "step": 16.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.azul", "x": 2.9, "step": 16.0, "offset": 2.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.roja", "x": 2.9, "step": 16.0, "offset": 4.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.verde", "x": 2.9, "step": 16.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.amarilla", "x": 2.9, "step": 16.0, "offset": 8.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.roja", "x": 2.9, "step": 16.0, "offset": 10.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.azul", "x": 2.9, "step": 16.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.amarilla", "x": 2.9, "step": 16.0, "offset": 14.0, "collidable": true}
+{"command": "O", "img": "palmera.1", "x": 3.9, "step": 8.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 3.9, "step": 8.0, "offset": 4.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -3.9, "step": 8.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.9, "step": 8.0, "offset": 6.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "block", "name": "sorpresa"}
+{"command": "R", "segments": 30}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 4.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 4.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -2.6, "step": 4.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -2.6, "step": 4.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "R", "segments": 30, "curve": "CHR"}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 0.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 2.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 4.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 6.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 8.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 10.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 12.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 1.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 3.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 6.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 8.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 11.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 13.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.75, "step": 1000.0, "offset": 0.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.75, "step": 1000.0, "offset": 2.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.75, "step": 1000.0, "offset": 4.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.75, "step": 1000.0, "offset": 6.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.75, "step": 1000.0, "offset": 8.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.75, "step": 1000.0, "offset": 10.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -2.75, "step": 1000.0, "offset": 12.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.35, "step": 1000.0, "offset": 1.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.35, "step": 1000.0, "offset": 3.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.35, "step": 1000.0, "offset": 6.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.35, "step": 1000.0, "offset": 8.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.35, "step": 1000.0, "offset": 11.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": -3.35, "step": 1000.0, "offset": 13.5, "collidable": false}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 1000.0, "offset": 15.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 1000.0, "offset": 17.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 1000.0, "offset": 19.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 1000.0, "offset": 21.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.azul", "x": -2.9, "step": 1000.0, "offset": 23.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.roja", "x": -2.9, "step": 1000.0, "offset": 25.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.verde", "x": -2.9, "step": 1000.0, "offset": 27.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.amarilla", "x": -2.9, "step": 1000.0, "offset": 29.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.verde", "x": 2.9, "step": 1000.0, "offset": 15.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.azul", "x": 2.9, "step": 1000.0, "offset": 17.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.roja", "x": 2.9, "step": 1000.0, "offset": 19.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.verde", "x": 2.9, "step": 1000.0, "offset": 21.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.amarilla", "x": 2.9, "step": 1000.0, "offset": 23.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.roja", "x": 2.9, "step": 1000.0, "offset": 25.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.azul", "x": 2.9, "step": 1000.0, "offset": 27.0, "collidable": true}
+{"command": "O", "img": "playa.caseta.d.amarilla", "x": 2.9, "step": 1000.0, "offset": 29.0, "collidable": true}
+{"command": "O", "img": "palmera.1", "x": -3.9, "step": 1000.0, "offset": 15.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.9, "step": 1000.0, "offset": 19.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -3.9, "step": 1000.0, "offset": 23.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.9, "step": 1000.0, "offset": 27.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": 3.9, "step": 1000.0, "offset": 17.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 3.9, "step": 1000.0, "offset": 21.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": 3.9, "step": 1000.0, "offset": 25.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 3.9, "step": 1000.0, "offset": 29.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "curva", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "R", "segments": 22, "curve": "CHL"}
+{"command": "O", "img": "playa.cartel.cool", "x": -2.9, "step": 1000.0, "offset": 2.0, "collidable": true}
+{"command": "O", "img": "playa.cartel.cool", "x": -2.9, "step": 1000.0, "offset": 5.0, "collidable": true}
+{"command": "O", "img": "playa.cartel.cool", "x": -2.9, "step": 1000.0, "offset": 8.0, "collidable": true}
+{"command": "O", "img": "playa.cartel.cool", "x": -2.9, "step": 1000.0, "offset": 11.0, "collidable": true}
+{"command": "O", "img": "playa.cartel.cool", "x": -2.9, "step": 1000.0, "offset": 14.0, "collidable": true}
+{"command": "O", "img": "playa.cartel.cool", "x": -2.9, "step": 1000.0, "offset": 17.0, "collidable": true}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 0.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 2.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 4.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 6.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 8.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 10.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 12.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 14.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 16.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 18.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 2.75, "step": 1000.0, "offset": 20.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 1.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 3.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 6.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 8.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 11.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 13.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 16.0, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 18.5, "collidable": false}
+{"command": "O", "img": "playa.arbusto", "x": 3.35, "step": 1000.0, "offset": 21.0, "collidable": false}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 6.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": 2.4, "step": 1000.0, "offset": 12.0, "collidable": true}
+{"command": "O", "img": "curva.flip", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "R", "segments": 15, "curve": "CHR"}
+{"command": "O", "img": "palmera.1", "x": -3.2, "step": 1000.0, "offset": 1.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.2, "step": 1000.0, "offset": 3.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -3.2, "step": 1000.0, "offset": 5.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.2, "step": 1000.0, "offset": 7.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -3.2, "step": 1000.0, "offset": 9.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": -3.2, "step": 1000.0, "offset": 11.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": -3.2, "step": 1000.0, "offset": 13.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 1000.0, "offset": 0.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 1000.0, "offset": 2.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 1000.0, "offset": 4.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 1000.0, "offset": 6.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 1000.0, "offset": 8.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 1000.0, "offset": 10.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.1", "x": 2.6, "step": 1000.0, "offset": 12.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "palmera.2", "x": 2.6, "step": 1000.0, "offset": 14.0, "collidable": true, "profile": "palmera"}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 5.0, "collidable": true}
+{"command": "O", "img": "curva", "x": -2.4, "step": 1000.0, "offset": 10.0, "collidable": true}
+{"command": "O", "img": "curva", "x": 2.4, "step": 1000.0, "offset": 0.0, "collidable": true}
+{"command": "block", "name": "estrechamiento"}
+{"command": "LINE", "profile": "continua_blanca", "position": 0.0, "x": 0.01}
+{"command": "R", "segments": 40, "w0": 2.0, "w1": 0.75}
+{"command": "block", "name": "obra_final"}
+{"command": "R", "segments": 25, "w0": 0.75, "w1": 0.75}
+{"command": "O", "img": "obra.cartel", "x": -2.5, "step": 100.0, "offset": 14.5, "collidable": false}
+{"command": "O", "img": "obra.cartel", "x": 2.5, "step": 100.0, "offset": 14.5, "collidable": false}
+{"command": "O", "img": "obra.valla", "x": -0.94, "step": 100.0, "offset": 13.0, "collidable": false}
+{"command": "O", "img": "obra.valla", "x": -0.31, "step": 100.0, "offset": 13.0, "collidable": false}
+{"command": "O", "img": "obra.valla", "x": 0.31, "step": 100.0, "offset": 13.0, "collidable": false}
+{"command": "O", "img": "obra.valla", "x": 0.94, "step": 100.0, "offset": 13.0, "collidable": false}
+{"command": "O", "img": "obra.arena", "x": -1.6, "step": 100.0, "offset": 13.5, "collidable": false}
+{"command": "O", "img": "obra.arena", "x": 1.7, "step": 100.0, "offset": 13.8, "collidable": false}
+{"command": "O", "img": "obra.arena", "x": -0.35, "step": 100.0, "offset": 10.5, "collidable": false}
+{"command": "O", "img": "obra.arena", "x": 2.3, "step": 100.0, "offset": 9.0, "collidable": false}
+{"command": "O", "img": "obrero.2", "x": -0.55, "step": 100.0, "offset": 8.5, "collidable": false}
+{"command": "O", "img": "obrero.2", "x": 0.6, "step": 100.0, "offset": 9.5, "collidable": false}
+{"command": "FINISH", "segment": 6, "z": 0.5}

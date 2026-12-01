@@ -8,18 +8,27 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from GameContext import GameContext
 
+#Clase de configuracion para cache
 class CacheConfig:
     def __init__(self,resize=1.0):
+        #numero de muestras
         self.num_samples=150
+        #escala maxima
         self.scale_max=1500*resize
+        #escala minima
         self.scale_min=10*resize
+        #z para la escala máxima
         self.distancia_vuelo=7.5
 
+#clase de cache de imagenes
+#a partir de una imagen genera tantas a distintos tamaños
+#como se indique en su config
 class ImageCache:
 
     ANIMATION=0
     IMAGE=1
 
+    #preset para player
     @staticmethod
     def getPlayerConfig(distancia,resize=1.0):
         c=CacheConfig()
@@ -28,7 +37,8 @@ class ImageCache:
         c.num_samples=2
         c.scale_min=80*resize
         return c
-    
+
+    #preset para humo
     @staticmethod
     def getHumoConfig(resize=1.0):
         c=CacheConfig()
@@ -48,6 +58,7 @@ class ImageCache:
  
 
         self.scale_cache_max=self.config.scale_max
+        #proyecta distancia_vuelo para obtener la escala maxima
         if self.config.distancia_vuelo is not None:
             p=context.camera.project(Point(0.0,0.0,self.config.distancia_vuelo))
             self.scale_cache_max=p.z
@@ -56,13 +67,17 @@ class ImageCache:
         self.metadata={}
         self.originales={}
         self.memo={}
+        self.suelo={}
         self.inv_log_ratio=0.0
         self.LUT=[]
 
+        #genera la tabla de escalas
         self.getScaleTable()
 
         self.base=BASE
 
+    #añade una animacion a la cache
+    #se pasa como param si lleva sombra o si hay una version con flip horizontal
     def addAnimation(self,name,file,anchor,ancho_mundo,flip=True,shadow=False,ancho=32,alto=32):
         img=pygame.image.load(str(self.base/"img"/file)).convert_alpha()
         frames=self.load_frames(img, ancho, alto)
@@ -91,12 +106,12 @@ class ImageCache:
         for _ in self.generarImagen(name,img,anchor,shadow,ancho_mundo):
             pass
 
-    def generarImagen(self,name,img,anchor,shadow,ancho_mundo):
+    def generarImagen(self,name,img,anchor,shadow,ancho_mundo,suelo=None):
         w=img.get_width()
         h=img.get_height()
         escalados=[]
         for scale in self.LUT:
-            new_img=pygame.transform.scale(img,self.medida(w,h,ancho_mundo,scale))
+            new_img=pygame.transform.scale(img,self.medida(w,h,ancho_mundo,scale,suelo))
             new_img.set_alpha(255, pygame.RLEACCEL)
             escalados.append(new_img)
             yield
@@ -108,12 +123,12 @@ class ImageCache:
         for _ in self.generarAnimacion(name,frames,anchor,shadow,ancho_mundo):
             pass
 
-    def generarAnimacion(self,name,frames,anchor,shadow,ancho_mundo):
+    def generarAnimacion(self,name,frames,anchor,shadow,ancho_mundo,suelo=None):
         w=frames[0].get_width()
         h=frames[0].get_height()
         escalados=[]
         for scale in self.LUT:
-            medida=self.medida(w,h,ancho_mundo,scale)
+            medida=self.medida(w,h,ancho_mundo,scale,suelo)
             nuevos=[]
             for frame in frames:
                 nuevo=pygame.transform.scale(frame,medida)
@@ -129,11 +144,36 @@ class ImageCache:
 
 
     #tamaño en pantalla de una imagen de w x h pixeles que mide ancho_mundo unidades, a la escala de proyeccion dada
-    #el alto mantiene la proporcion de la imagen
-    def medida(self,w,h,ancho_mundo,escala):
+    #el alto mantiene la proporcion de la imagen, salvo en los objetos de suelo
+    def medida(self,w,h,ancho_mundo,escala,suelo=None):
         ancho=ancho_mundo*escala
-        return (int(ancho),int(ancho*h/w))
-        
+        if suelo is None:
+            return (int(ancho),int(ancho*h/w))
+        #suelo: el alto sale de proyectar su profundidad. +1 para que los trozos se solapen
+        alto=math.ceil(self.altoSuelo(escala,suelo))+1
+        return (max(1,int(ancho)),alto)
+
+    #alto en pantalla de un trozo de suelo llano de 'profundidad' segmentos cuyo borde lejano se ve a la escala dada
+    def altoSuelo(self,escala,profundidad):
+        cam=self.context.camera
+        y_suelo=cam.y-cam.height
+        #distancia a la que el suelo se ve a esa escala. La escala baja con la distancia
+        cerca=cam.near_plane
+        lejos=1000.0
+        for _ in range(30):
+            medio=(cerca+lejos)/2
+            p=cam.project(Point(cam.x,y_suelo,cam.z+medio))
+            if p.z>escala:
+                cerca=medio
+            else:
+                lejos=medio
+        dz=(cerca+lejos)/2
+        dz_cerca=max(cam.near_plane,dz-profundidad)
+        y_lejos=cam.project(Point(cam.x,y_suelo,cam.z+dz)).y
+        y_cerca=cam.project(Point(cam.x,y_suelo,cam.z+dz_cerca)).y
+        return y_cerca-y_lejos
+
+
     def getScaleTable(self):
         num_samples=self.config.num_samples
         scale_max=self.scale_cache_max
@@ -154,8 +194,9 @@ class ImageCache:
             s=escala
         else:
             s=self.LUT[self.indice(escala)]
-        return self.medida(w,h,ancho_mundo,s)
+        return self.medida(w,h,ancho_mundo,s,self.suelo.get(name))
 
+    
     def nuevoFrame(self):
         self.memo.clear()
 
@@ -216,5 +257,6 @@ class ImageCache:
         else:
             del self.animations[name]
         del self.originales[name]
+        self.suelo.pop(name,None)
 
             
